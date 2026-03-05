@@ -180,6 +180,8 @@ export default defineConfig({
     Download('https://dist.ayaka.moe/live2d-models/hiyori_pro_zh.zip', 'hiyori_pro_zh.zip', 'live2d/models', { parentDir: stageUIAssetsRoot, cacheDir: sharedCacheDir }),
     Download('https://dist.ayaka.moe/vrm-models/VRoid-Hub/AvatarSample-A/AvatarSample_A.vrm', 'AvatarSample_A.vrm', 'vrm/models/AvatarSample-A', { parentDir: stageUIAssetsRoot, cacheDir: sharedCacheDir }),
     Download('https://dist.ayaka.moe/vrm-models/VRoid-Hub/AvatarSample-B/AvatarSample_B.vrm', 'AvatarSample_B.vrm', 'vrm/models/AvatarSample-B', { parentDir: stageUIAssetsRoot, cacheDir: sharedCacheDir }),
+    Download('https://raw.githubusercontent.com/M3-org/avatars/main/eliza/eliza_hat.vrm', 'eliza_hat.vrm', 'vrm/models/eliza-hat', { parentDir: stageUIAssetsRoot, cacheDir: sharedCacheDir }),
+    Download('https://raw.githubusercontent.com/M3-org/avatars/main/eliza/eliza_hat.png', 'preview.png', 'vrm/models/eliza-hat', { parentDir: stageUIAssetsRoot, cacheDir: sharedCacheDir }),
 
     // HuggingFace Spaces
     LFS({ root: cwd(), extraGlobs: [
