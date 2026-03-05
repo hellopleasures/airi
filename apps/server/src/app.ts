@@ -17,9 +17,11 @@ import { sessionMiddleware } from './middlewares/auth'
 import { createCharacterRoutes } from './routes/characters'
 import { createChatRoutes } from './routes/chats'
 import { createProviderRoutes } from './routes/providers'
+import { createRentalRoutes } from './routes/rentals'
 import { createCharacterService } from './services/characters'
 import { createChatService } from './services/chats'
 import { createProviderService } from './services/providers'
+import { createRentalService } from './services/rentals'
 import { ApiError, createInternalError } from './utils/error'
 import { getTrustedOrigin } from './utils/origin'
 
@@ -27,15 +29,17 @@ type AuthService = ReturnType<typeof createAuth>
 type CharacterService = ReturnType<typeof createCharacterService>
 type ChatService = ReturnType<typeof createChatService>
 type ProviderService = ReturnType<typeof createProviderService>
+type RentalService = ReturnType<typeof createRentalService>
 
 interface AppDeps {
   auth: AuthService
   characterService: CharacterService
   chatService: ChatService
   providerService: ProviderService
+  rentalService: RentalService
 }
 
-function buildApp({ auth, characterService, chatService, providerService }: AppDeps) {
+function buildApp({ auth, characterService, chatService, providerService, rentalService }: AppDeps) {
   const logger = useLogger('app').useGlobalConfig()
 
   return new Hono<HonoEnv>()
@@ -91,6 +95,11 @@ function buildApp({ auth, characterService, chatService, providerService }: AppD
      * Chat routes are handled by the chat service.
      */
     .route('/api/chats', createChatRoutes(chatService))
+
+    /**
+     * Rental routes are handled by the rental service.
+     */
+    .route('/api/rental', createRentalRoutes(rentalService))
 }
 
 export type AppType = ReturnType<typeof buildApp>
@@ -133,13 +142,19 @@ async function createApp() {
     build: ({ dependsOn }) => createChatService(dependsOn.db),
   })
 
+  const rentalService = injeca.provide('services:rentals', {
+    dependsOn: { db },
+    build: ({ dependsOn }) => createRentalService(dependsOn.db),
+  })
+
   await injeca.start()
-  const resolved = await injeca.resolve({ auth, characterService, chatService, providerService })
+  const resolved = await injeca.resolve({ auth, characterService, chatService, providerService, rentalService })
   const app = buildApp({
     auth: resolved.auth,
     characterService: resolved.characterService,
     chatService: resolved.chatService,
     providerService: resolved.providerService,
+    rentalService: resolved.rentalService,
   })
 
   logger.withFields({ port: 3000 }).log('Server started')

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { listSessions, signOut } from '@proj-airi/stage-ui/libs/auth'
 import { useAuthStore } from '@proj-airi/stage-ui/stores/auth'
+import { useRentalStore } from '@proj-airi/stage-ui/stores/rental'
 import { onClickOutside, useMediaQuery } from '@vueuse/core'
 import { storeToRefs } from 'pinia'
 import { computed, ref } from 'vue'
@@ -9,6 +10,7 @@ import { toast } from 'vue-sonner'
 
 const authStore = useAuthStore()
 const { isAuthenticated, user } = storeToRefs(authStore)
+const rentalStore = useRentalStore()
 
 const isMobile = useMediaQuery('(max-width: 768px)')
 
@@ -43,6 +45,17 @@ async function handleListSessions() {
     <!-- Non-authenticated: Settings & Login -->
     <!-- NOTICE: The avatar is stored in the localstorage, it will be shown at the first time of the page load, so we do not need the skeleton loading here -->
     <template v-if="!isAuthenticated">
+      <button
+        border="2 solid neutral-100/60 dark:neutral-800/30"
+        bg="neutral-50/70 dark:neutral-800/70"
+        w-fit flex items-center justify-center rounded-xl p-2 backdrop-blur-md
+        title="Rent Agent"
+        type="button"
+        @click="rentalStore.isRentalOpen = true"
+      >
+        <div i-solar:wallet-bold-duotone size-5 text="neutral-500 dark:neutral-400" />
+      </button>
+
       <RouterLink
         border="2 solid neutral-100/60 dark:neutral-800/30"
         bg="neutral-50/70 dark:neutral-800/70"
@@ -147,6 +160,14 @@ async function handleListSessions() {
               <div class="i-solar:settings-minimalistic-bold-duotone text-lg text-neutral-400 transition group-hover:text-primary-500" />
               Settings
             </RouterLink>
+
+            <button
+              class="group w-full flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-neutral-700 transition hover:bg-neutral-100 dark:text-neutral-200 dark:hover:bg-neutral-800"
+              @click="showDropdown = false; rentalStore.isRentalOpen = true"
+            >
+              <div class="i-solar:wallet-bold-duotone text-lg text-neutral-400 transition group-hover:text-primary-500" />
+              Rent Agent
+            </button>
           </div>
 
           <div class="py-1">

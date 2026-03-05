@@ -1,0 +1,21 @@
+{
+  "name": "@proj-airi/airi-plugin-zerc20",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "zERC20 privacy token integration for AIRI - wrap, unwrap, and private transfers via zero-knowledge proofs",
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@proj-airi/server-sdk": "workspace:*",
+    "viem": "^2.23.0",
+    "nanoid": "catalog:",
+    "@guiiai/logg": "catalog:"
+  },
+  "devDependencies": {
+    "tsdown": "catalog:",
+    "typescript": "^5.7.0"
+  }
+}

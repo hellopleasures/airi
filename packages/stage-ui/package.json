@@ -132,6 +132,7 @@
     "xast-util-to-xml": "^4.0.0",
     "xastscript": "^4.0.0",
     "xsschema": "catalog:",
+    "viem": "^2.23.0",
     "zod": "^4.3.6"
   },
   "devDependencies": {
